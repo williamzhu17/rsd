@@ -139,8 +139,8 @@ function automatic void DecideCommit(
         else if (execState[i] inside{
             EXEC_STATE_TRAP_ECALL, 
             EXEC_STATE_TRAP_EBREAK, 
-            EXEC_STATE_TRAP_MRET,
-            EXEC_STATE_FAULT_INSN_MISALIGNED
+            EXEC_STATE_TRAP_MRET
+            // EXEC_STATE_FAULT_INSN_MISALIGNED  FVT: moved to the fault list below (upstream develop 1e4dc44)
         }) begin
             recovery[i] = TRUE;
             recoveryPoint[i] = tailOfThisInsn[i];
@@ -152,7 +152,8 @@ function automatic void DecideCommit(
             EXEC_STATE_FAULT_STORE_MISALIGNED,
             EXEC_STATE_FAULT_STORE_VIOLATION,
             EXEC_STATE_FAULT_INSN_ILLEGAL,
-            EXEC_STATE_FAULT_INSN_VIOLATION
+            EXEC_STATE_FAULT_INSN_VIOLATION,
+            EXEC_STATE_FAULT_INSN_MISALIGNED  // FVT: a fault (not committed, refetch THIS_PC), upstream 1e4dc44
         }) begin
             recovery[i] = TRUE;
             recoveryPoint[i] = headOfThisInsn[i];
@@ -201,7 +202,8 @@ function automatic void DecideCommit(
                             EXEC_STATE_FAULT_STORE_MISALIGNED,
                             EXEC_STATE_FAULT_STORE_VIOLATION,
                             EXEC_STATE_FAULT_INSN_ILLEGAL,
-                            EXEC_STATE_FAULT_INSN_VIOLATION
+                            EXEC_STATE_FAULT_INSN_VIOLATION,
+                            EXEC_STATE_FAULT_INSN_MISALIGNED  // FVT: upstream 1e4dc44
                         }) || unableToStartRecovery) ? FALSE : TRUE);
                 end
                 else begin
